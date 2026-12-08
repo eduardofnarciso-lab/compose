@@ -188,6 +188,12 @@ services:
 
   realtime:
     # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
+    # O EasyPanel remove o container_name; o apelido abaixo devolve o nome que o kong.yml usa
+    # (realtime-dev.supabase-realtime). Sem ele o Kong responde 503 "name resolution failed".
+    networks:
+      default:
+        aliases:
+          - realtime-dev.supabase-realtime
     image: supabase/realtime:v2.68.0
     restart: unless-stopped
     depends_on:
